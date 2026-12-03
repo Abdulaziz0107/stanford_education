@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stanford Education — Zamonaviy O'quv Markazi</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Google Fonts: Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            /* Orange, Yellow, Gold, Dark Yellow & Black Palette */
+            stanford: {
+              50: '#fffbeb',   /* Light warm cream/yellow */
+              100: '#fef3c7',  /* Soft yellow */
+              200: '#fde68a',  /* Light gold */
+              300: '#fcd34d',  /* Bright yellow */
+              400: '#fbbf24',  /* Gold */
+              500: '#f59e0b',  /* Pure Amber / Gold-Orange */
+              600: '#ea580c',  /* Vibrant Orange */
+              700: '#d97706',  /* Dark Yellow / Deep Gold */
+              800: '#b45309',  /* Deep Bronze / Dark Orange-Yellow */
+              900: '#78350f',  /* Dark Espresso Gold */
+            },
+            obsidian: {
+              800: '#18181b',
+              900: '#0f0f12',
+              950: '#070709',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbar hiding for Slider */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Keyframe Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(10px) rotate(1.5deg); }
+    }
+    @keyframes blobMove {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      33% { transform: translate(30px, -40px) scale(1.1); }
+      66% { transform: translate(-20px, 20px) scale(0.9); }
+    }
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    @keyframes pulseRingGold {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(234, 88, 12, 0.75); }
+      70% { transform: scale(1); box-shadow: 0 0 0 18px rgba(245, 158, 11, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+    }
+    @keyframes filterFadeIn {
+      0% { opacity: 0; transform: translateY(16px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+    .animate-float-reverse {
+      animation: floatReverse 6s ease-in-out infinite;
+    }
+    .animate-blob {
+      animation: blobMove 10s infinite ease-in-out;
+    }
+    .animation-delay-2000 {
+      animation-delay: 2s;
+    }
+    .animate-pulse-ring {
+      animation: pulseRingGold 2s infinite;
+    }
+    .animate-filter-item {
+      animation: filterFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Button Shimmer Effect */
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shimmer::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+      transform: skewX(-25deg) translateX(-150%);
+      animation: shimmer 3.2s infinite;
+    }
+
+    /* Scroll Reveal States */
+    .reveal {
+      opacity: 0;
+      transition: all 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, opacity;
+    }
+    .reveal-up {
+      transform: translateY(45px);
+    }
+    .reveal-left {
+      transform: translateX(-45px);
+    }
+    .reveal-right {
+      transform: translateX(45px);
+    }
+    .reveal-scale {
+      transform: scale(0.92);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translate(0, 0) scale(1);
+    }
+
+    /* Card Hover Lift */
+    .hover-card-lift {
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .hover-card-lift:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 35px -10px rgba(217, 119, 6, 0.18);
+    }
+
+    /* Smooth FAQ Accordion */
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, padding 0.3s ease;
+    }
+    .faq-content.open {
+      max-height: 300px;
+      opacity: 1;
+    }
+
+    /* Modal Smooth Animation */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-box {
+      transform: scale(0.9) translateY(20px);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-backdrop.open .modal-box {
+      transform: scale(1) translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-white text-obsidian-950 font-sans antialiased selection:bg-stanford-500 selection:text-black overflow-x-hidden">
+
+  <!-- Scroll Progress Bar (Orange -> Gold -> Yellow) -->
+  <div id="scroll-progress" class="fixed top-0 left-0 h-1.5 bg-gradient-to-r from-stanford-600 via-stanford-500 to-yellow-300 z-50 w-0 transition-all duration-100"></div>
+
+  <!-- ================= 1. HEADER & NAVBAR ================= -->
+  <header id="main-header" class="sticky top-0 z-40 bg-obsidian-950/95 backdrop-blur-md border-b border-stanford-500/20 text-white transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <img src="images/logo.png" 
+             onerror="this.src='https://placehold.co/120x120/f59e0b/000000.png?text=S'" 
+             alt="Stanford Logo" 
+             class="w-11 h-11 rounded-xl object-cover shadow-md border border-stanford-400/40 group-hover:rotate-6 group-hover:scale-105 transition duration-300" />
+        <div>
+          <span class="text-2xl font-extrabold tracking-tight text-white group-hover:text-stanford-400 transition">STANFORD</span>
+          <span class="block text-[11px] font-bold uppercase tracking-widest text-stanford-400 -mt-1">O'quv Markazi</span>
+        </div>
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-neutral-300">
+        <a href="#about" class="relative py-1 hover:text-stanford-400 transition after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-stanford-400 hover:after:w-full after:transition-all">Nega biz?</a>
+        <a href="#courses" class="relative py-1 hover:text-stanford-400 transition after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-stanford-400 hover:after:w-full after:transition-all">Kurslar</a>
+        <a href="#teachers" class="relative py-1 hover:text-stanford-400 transition after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-stanford-400 hover:after:w-full after:transition-all">Ustozlar</a>
+        <a href="#results" class="relative py-1 hover:text-stanford-400 transition after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-stanford-400 hover:after:w-full after:transition-all">Natijalar</a>
+        <a href="#faq" class="relative py-1 hover:text-stanford-400 transition after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-stanford-400 hover:after:w-full after:transition-all">FAQ</a>
+        <a href="#contact" class="relative py-1 hover:text-stanford-400 transition after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-stanford-400 hover:after:w-full after:transition-all">Manzil</a>
+      </nav>
+
+      <!-- Header CTA -->
+      <div class="hidden md:flex items-center gap-4">
+        <a href="tel:+998712000000" class="text-sm font-bold text-white hover:text-stanford-400 transition">
+          <i class="fa-solid fa-phone text-stanford-400 mr-1.5 animate-bounce"></i>+998 (71) 200-00-00
+        </a>
+        <a href="#lead-form" class="btn-shimmer bg-gradient-to-r from-stanford-600 via-stanford-500 to-stanford-400 hover:from-stanford-500 hover:to-yellow-400 text-black text-sm font-extrabold px-5 py-2.5 rounded-xl shadow-md shadow-stanford-500/25 hover:shadow-lg hover:-translate-y-0.5 transition">
+          Sinov darsiga yozilish
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="md:hidden text-stanford-400 text-2xl focus:outline-none">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Menu Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-obsidian-900 border-b border-stanford-500/20 px-4 pt-2 pb-6 space-y-3 text-neutral-200">
+      <a href="#about" class="block py-2 text-base font-medium hover:text-stanford-400">Nega biz?</a>
+      <a href="#courses" class="block py-2 text-base font-medium hover:text-stanford-400">Kurslar</a>
+      <a href="#teachers" class="block py-2 text-base font-medium hover:text-stanford-400">Ustozlar</a>
+      <a href="#results" class="block py-2 text-base font-medium hover:text-stanford-400">Natijalar</a>
+      <a href="#faq" class="block py-2 text-base font-medium hover:text-stanford-400">FAQ</a>
+      <a href="#contact" class="block py-2 text-base font-medium hover:text-stanford-400">Manzil</a>
+      <a href="#lead-form" class="block w-full text-center bg-gradient-to-r from-stanford-600 to-stanford-400 text-black font-extrabold py-3 rounded-xl mt-2">
+        1-bepul sinov darsiga yozilish
+      </a>
+    </div>
+  </header>
+
+  <!-- ================= 1. HERO (MAIN) ================= -->
+  <section class="relative overflow-hidden bg-gradient-to-b from-obsidian-950 via-obsidian-900 to-obsidian-950 text-white pt-12 pb-24 lg:pt-20 lg:pb-32">
+    <!-- Animated Background Blobs (Gold, Orange, Yellow) -->
+    <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 bg-stanford-600/25 rounded-full filter blur-3xl opacity-70 animate-blob"></div>
+    <div class="pointer-events-none absolute top-32 -right-24 w-96 h-96 bg-stanford-400/20 rounded-full filter blur-3xl opacity-70 animate-blob animation-delay-2000"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
+      
+      <!-- Left Content -->
+      <div class="lg:col-span-7 space-y-6 reveal reveal-left active">
+        <div class="inline-flex items-center gap-2 bg-stanford-500/15 border border-stanford-400/40 text-stanford-300 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider shadow-sm">
+          <span class="w-2.5 h-2.5 rounded-full bg-stanford-400 animate-ping"></span>
+          Qabul davom etmoqda — 1-dars mutlaqo bepul
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight">
+          Kafolatlangan ta'lim bilan <span class="text-transparent bg-clip-text bg-gradient-to-r from-stanford-300 via-stanford-500 to-stanford-600">xalqaro darajaga</span> chiqing!
+        </h1>
+
+        <p class="text-lg text-neutral-300 max-w-2xl leading-relaxed">
+          IELTS 8.0+, Prezident maktablariga tayyorlov va zamonaviy IT kasblari. Ikki ustoz tizimi va haftalik bepul Mock imtihonlar orqali natijangizni 2 barobar tezlashtiring.
+        </p>
+
+        <!-- Strong Triggers: Sinov darsi & Placement Test -->
+        <div class="pt-2 flex flex-col sm:flex-row gap-4">
+          <a href="#lead-form" class="btn-shimmer inline-flex items-center justify-center gap-3 bg-gradient-to-r from-stanford-600 via-stanford-500 to-stanford-400 hover:from-stanford-500 hover:to-yellow-300 text-black font-extrabold px-8 py-4 rounded-2xl shadow-lg shadow-stanford-600/30 transition transform hover:-translate-y-1">
+            <span>1-bepul sinov darsiga yoziling</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+
+          <button onclick="openPlacementModal()" class="inline-flex items-center justify-center gap-3 bg-white/5 hover:bg-white/10 text-white font-bold px-7 py-4 rounded-2xl border-2 border-stanford-500/50 hover:border-stanford-400 shadow-sm transition transform hover:-translate-y-1">
+            <i class="fa-solid fa-clipboard-check text-stanford-400 text-lg"></i>
+            <span>Darajangizni aniqlang (Test)</span>
+          </button>
+        </div>
+
+        <!-- Micro-trust info -->
+        <div class="pt-4 flex flex-wrap items-center gap-6 text-sm text-neutral-300 font-medium">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-circle-check text-stanford-400"></i> Shartnoma asosida
+          </div>
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-circle-check text-stanford-400"></i> Yordamchi kurator
+          </div>
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-circle-check text-stanford-400"></i> Bepul Coworking
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Visual (Hero .png Image) -->
+      <div class="lg:col-span-5 relative reveal reveal-right active">
+        <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-stanford-500/40 bg-obsidian-800 animate-float">
+          <img src="images/hero-banner.png" 
+               onerror="this.src='https://placehold.co/600x680/18181b/fbbf24.png?text=Stanford+Hero+PNG'" 
+               alt="Stanford O'quv Markazi" 
+               class="w-full h-[420px] sm:h-[480px] object-cover hover:scale-105 transition duration-700" />
+        </div>
+
+        <!-- Floating Badge 1 -->
+        <div class="absolute -bottom-6 -left-4 sm:-left-6 bg-white text-obsidian-950 p-4 rounded-2xl shadow-2xl border-2 border-stanford-400 flex items-center gap-4 animate-float-reverse">
+          <div class="w-12 h-12 rounded-xl bg-stanford-100 text-stanford-700 flex items-center justify-center text-xl font-bold">
+            <i class="fa-solid fa-trophy"></i>
+          </div>
+          <div>
+            <p class="text-xs text-neutral-500 font-semibold">O'quvchilarimizning</p>
+            <p class="text-base font-extrabold text-obsidian-950">O'rtacha IELTS bali: 7.5+</p>
+          </div>
+        </div>
+
+        <!-- Floating Badge 2 -->
+        <div class="hidden sm:flex absolute -top-5 -right-5 bg-gradient-to-r from-stanford-600 to-stanford-400 text-black px-4 py-3 rounded-2xl shadow-xl items-center gap-3 animate-float font-extrabold">
+          <span class="w-3 h-3 rounded-full bg-black animate-ping"></span>
+          <span class="text-xs">CELTA & IELTS 8.5 Mentorlar</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= 2. TRUST BAR (RAQAMLARDA BIZ - ANIMATED COUNTERS) ================= -->
+  <section id="trust-bar" class="relative z-10 -mt-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal reveal-up">
+    <div class="bg-gradient-to-r from-stanford-500 via-stanford-400 to-yellow-400 text-obsidian-950 rounded-3xl p-8 sm:p-10 shadow-2xl grid grid-cols-2 lg:grid-cols-4 gap-8 divide-y lg:divide-y-0 lg:divide-x divide-black/15 border-2 border-stanford-300">
+      
+      <div class="pt-4 lg:pt-0 lg:px-6 first:pt-0 first:pl-0 text-center lg:text-left">
+        <p class="text-3xl sm:text-4xl font-extrabold text-obsidian-950">
+          <span class="counter" data-target="5000">0</span>+
+        </p>
+        <p class="text-sm text-obsidian-900/80 mt-1 font-bold">Muvaffaqiyatli bitiruvchilar</p>
+      </div>
+
+      <div class="pt-4 lg:pt-0 lg:px-6 text-center lg:text-left">
+        <p class="text-3xl sm:text-4xl font-extrabold text-obsidian-950">
+          8.0+ / <span class="counter" data-target="95">0</span>%
+        </p>
+        <p class="text-sm text-obsidian-900/80 mt-1 font-bold">IELTS va OTMga kirish ko'rsatkichi</p>
+      </div>
+
+      <div class="pt-4 lg:pt-0 lg:px-6 text-center lg:text-left">
+        <p class="text-3xl sm:text-4xl font-extrabold text-obsidian-950">
+          <span class="counter" data-target="12">0</span>+
+        </p>
+        <p class="text-sm text-obsidian-900/80 mt-1 font-bold">Xalqaro darajali (CELTA/8.5) ustozlar</p>
+      </div>
+
+      <div class="pt-4 lg:pt-0 lg:px-6 text-center lg:text-left">
+        <p class="text-3xl sm:text-4xl font-extrabold text-obsidian-950">
+          <span class="counter" data-target="3">0</span> ta
+        </p>
+        <p class="text-sm text-obsidian-900/80 mt-1 font-bold">Qulay joylashuvdagi zamonaviy filial</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= 3. ABOUT US & NEGA BIZ? ================= -->
+  <section id="about" class="py-20 lg:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-16 reveal reveal-up">
+      <span class="text-stanford-800 font-extrabold text-xs uppercase tracking-widest bg-stanford-100 border border-stanford-300 px-3.5 py-1.5 rounded-full">Afzalliklarimiz</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-obsidian-950 mt-4">Nega aynan Stanford o'quv markazi?</h2>
+      <p class="text-neutral-600 mt-3 text-base sm:text-lg">Biz quruq va'dalar bermaymiz — o'quvchi natijaga chiqishi uchun barcha zarur ekotizimni yaratganmiz.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Feature 1 -->
+      <div class="reveal reveal-up hover-card-lift bg-white p-7 rounded-3xl border border-neutral-200 hover:border-stanford-500 shadow-sm group" style="transition-delay: 50ms;">
+        <div class="w-14 h-14 rounded-2xl bg-stanford-100 text-stanford-700 group-hover:bg-obsidian-950 group-hover:text-stanford-400 flex items-center justify-center text-2xl mb-6 transition duration-300">
+          <i class="fa-solid fa-user-check"></i>
+        </div>
+        <h3 class="text-xl font-bold text-obsidian-950 mb-2">Shaxsiy kuratorlik tizimi</h3>
+        <p class="text-sm text-neutral-600 leading-relaxed">
+          Asosiy ustozdan tashqari har bir guruhga 2-ustoz (Academic Support) biriktiriladi. Darsdan qolgan yoki tushunmagan mavzularingiz individual tarzda bepul o'rgatiladi.
+        </p>
+      </div>
+
+      <!-- Feature 2 -->
+      <div class="reveal reveal-up hover-card-lift bg-white p-7 rounded-3xl border border-neutral-200 hover:border-stanford-500 shadow-sm group" style="transition-delay: 150ms;">
+        <div class="w-14 h-14 rounded-2xl bg-orange-100 text-stanford-600 group-hover:bg-obsidian-950 group-hover:text-stanford-400 flex items-center justify-center text-2xl mb-6 transition duration-300">
+          <i class="fa-solid fa-file-signature"></i>
+        </div>
+        <h3 class="text-xl font-bold text-obsidian-950 mb-2">Haftalik bepul Mock imtihonlar</h3>
+        <p class="text-sm text-neutral-600 leading-relaxed">
+          Har yakshanba haqiqiy imtihon atmosferasida IELTS Mock va DTM testlari o'tkaziladi. Xatolaringiz ekspertlar tomonidan tahlil qilib beriladi.
+        </p>
+      </div>
+
+      <!-- Feature 3 -->
+      <div class="reveal reveal-up hover-card-lift bg-white p-7 rounded-3xl border border-neutral-200 hover:border-stanford-500 shadow-sm group" style="transition-delay: 250ms;">
+        <div class="w-14 h-14 rounded-2xl bg-stanford-100 text-stanford-800 group-hover:bg-obsidian-950 group-hover:text-stanford-400 flex items-center justify-center text-2xl mb-6 transition duration-300">
+          <i class="fa-solid fa-laptop-code"></i>
+        </div>
+        <h3 class="text-xl font-bold text-obsidian-950 mb-2">24/7 Coworking va Kutubxona</h3>
+        <p class="text-sm text-neutral-600 leading-relaxed">
+          Darsdan bo'sh vaqtda markazimizning tinch co-working zonasida tezkor Wi-Fi, kompyuterlar va boy kutubxonadan bepul foydalanishingiz mumkin.
+        </p>
+      </div>
+
+      <!-- Feature 4 -->
+      <div class="reveal reveal-up hover-card-lift bg-white p-7 rounded-3xl border border-neutral-200 hover:border-stanford-500 shadow-sm group" style="transition-delay: 350ms;">
+        <div class="w-14 h-14 rounded-2xl bg-orange-100 text-stanford-600 group-hover:bg-obsidian-950 group-hover:text-stanford-400 flex items-center justify-center text-2xl mb-6 transition duration-300">
+          <i class="fa-solid fa-chalkboard-user"></i>
+        </div>
+        <h3 class="text-xl font-bold text-obsidian-950 mb-2">Zamonaviy auditoriyalar</h3>
+        <p class="text-sm text-neutral-600 leading-relaxed">
+          Interaktiv smart-doskalar, iqlim nazorati va kichik guruhlar (10–12 kishi) har bir o'quvchiga maksimal e'tibor qaratish imkonini beradi.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4. KURSLAR (FILTER TABS BILAN) ================= -->
+  <section id="courses" class="py-20 bg-stanford-50/60 border-y border-stanford-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 reveal reveal-up">
+        <div>
+          <span class="text-stanford-800 font-extrabold text-xs uppercase tracking-widest bg-stanford-200/70 px-3.5 py-1.5 rounded-full">O'quv dasturlari</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-obsidian-950 mt-4">Yo'nalishlar va Kurslar</h2>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap gap-2" id="course-tabs">
+          <button onclick="filterCourses('all', this)" class="course-tab active bg-obsidian-950 text-stanford-400 px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm transition">
+            Barchasi
+          </button>
+          <button onclick="filterCourses('english', this)" class="course-tab bg-white hover:bg-stanford-100 text-obsidian-900 border border-stanford-200 px-5 py-2.5 rounded-xl text-sm font-semibold transition">
+            Ingliz tili (General & IELTS)
+          </button>
+          <button onclick="filterCourses('presidential', this)" class="course-tab bg-white hover:bg-stanford-100 text-obsidian-900 border border-stanford-200 px-5 py-2.5 rounded-xl text-sm font-semibold transition">
+            Prezident maktabiga tayyorlov
+          </button>
+          <button onclick="filterCourses('it', this)" class="course-tab bg-white hover:bg-stanford-100 text-obsidian-900 border border-stanford-200 px-5 py-2.5 rounded-xl text-sm font-semibold transition">
+            IT va Dasturlash
+          </button>
+        </div>
+      </div>
+
+      <!-- Courses Grid -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="courses-grid">
+        
+        <!-- Course 1: General English -->
+        <div class="course-card reveal reveal-up hover-card-lift bg-white rounded-3xl p-7 border border-stanford-200 flex flex-col justify-between" data-category="english">
+          <div>
+            <div class="flex justify-between items-start mb-4">
+              <span class="bg-stanford-100 text-stanford-800 border border-stanford-300 text-xs font-extrabold px-3 py-1 rounded-lg">Ingliz tili</span>
+              <span class="text-xs font-semibold text-neutral-500">Guruhda: 12 o'quvchi</span>
+            </div>
+            <h3 class="text-2xl font-extrabold text-obsidian-950 mb-2">General English</h3>
+            <p class="text-sm text-neutral-600 mb-6">Grammatika, so'z boyligi va erkin muloqot (Speaking) ko'nikmalarini noldan mukammal darajagacha o'rganing.</p>
+            
+            <div class="space-y-3 border-t border-neutral-100 pt-4 text-sm">
+              <div class="flex justify-between">
+                <span class="text-neutral-500"><i class="fa-regular fa-clock mr-2 text-stanford-600"></i>Davomiyligi:</span>
+                <span class="font-bold text-obsidian-900">Har bosqich 3 oy</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-neutral-500"><i class="fa-regular fa-calendar mr-2 text-stanford-600"></i>Dars kunlari:</span>
+                <span class="font-bold text-obsidian-900">Haftada 3 kun (90 daqiqa)</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-neutral-500"><i class="fa-solid fa-layer-group mr-2 text-stanford-600"></i>Daraja:</span>
+                <span class="font-bold text-obsidian-900">Beginner ➔ Advanced</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-7 pt-4 border-t border-neutral-100 flex items-center justify-between">
+            <div>
+              <span class="text-xs text-neutral-500 block">Oylik to'lov</span>
+              <span class="text-lg font-extrabold text-obsidian-950">650,000 so'm</span>
+            </div>
+            <a href="#lead-form" onclick="selectCourseInForm('General English')" class="bg-gradient-to-r from-stanford-600 to-stanford-500 hover:from-obsidian-950 hover:to-obsidian-900 text-white hover:text-stanford-400 text-sm font-bold px-5 py-2.5 rounded-xl shadow-sm transition transform hover:scale-105">
+              Batafsil / Yozilish
+            </a>
+          </div>
+        </div>
+
+        <!-- Course 2: IELTS Intensive -->
+        <div class="course-card reveal reveal-up hover-card-lift bg-obsidian-950 text-white rounded-3xl p-7 border-2 border-stanford-500 flex flex-col justify-between relative" data-category="english">
+          <div>
+            <div class="flex justify-between items-start mb-4">
+              <span class="bg-gradient-to-r from-stanford-500 to-yellow-400 text-black text-xs font-extrabold px-3 py-1 rounded-lg">Xalqaro Sertifikat</span>
+              <span class="text-xs font-semibold text-stanford-300">Guruhda: 10 o'quvchi</span>
+            </div>
+            <h3 class="text-2xl font-extrabold text-white mb-2">IELTS Rocket (7.0+ garant)</h3>
+            <p class="text-sm text-neutral-300 mb-6">Reading, Listening, Writing va Speaking bo'yicha intensiv strategiyalar va har yakshanba real Mock imtihonlar.</p>
+            
+            <div class="space-y-3 border-t border-neutral-800 pt-4 text-sm">
+              <div class="flex justify-between">
+                <span class="text-neutral-400"><i class="fa-regular fa-clock mr-2 text-stanford-400"></i>Davomiyligi:</span>
+                <span class="font-bold text-white">4 oy (Intensiv)</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-neutral-400"><i class="fa-regular fa-calendar mr-2 text-stanford-400"></i>Dars kunlari:</span>
+                <span class="font-bold text-white">Haftada 3–5 kun (120 daqiqa)</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-neutral-400"><i class="fa-solid fa-layer-group mr-2 text-stanford-400"></i>Daraja:</span>
+                <span class="font-bold text-stanford-400">Pre-IELTS ➔ Band 8.0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-7 pt-4 border-t border-neutral-800 flex items-center justify-between">
+            <div>
+              <span class="text-xs text-neutral-400 block">Oylik to'lov</span>
+              <span class="text-lg font-extrabold text-stanford-400">790,000 so'm</span>
+            </div>
+            <a href="#lead-form" onclick="selectCourseInForm('IELTS Intensive')" class="bg-gradient-to-r from-stanford-500 to-yellow-400 hover:from-stanford-400 hover:to-yellow-300 text-black text-sm font-extrabold px-5 py-2.5 rounded-xl shadow-md transition transform hover:scale-105">
+              Batafsil / Yozilish
+            </a>
+          </div>
+        </div>
+
+        <!-- Course 3: Prezident Maktabi -->
+        <div class="course-card reveal reveal-up hover-card-lift bg-white rounded-3xl p-7 border border-stanford-200 flex flex-col justify-between" data-category="presidential">
+          <div>
+            <div class="flex justify-between items-start mb-4">
+              <span class="bg-orange-100 text-stanford-600 border border-orange-200 text-xs font-extrabold px-3 py-1 rounded-lg">Maktab o'quvchilari uchun</span>
+              <span class="text-xs font-semibold text-neutral-500">2–4-sinflar</span>
+            </div>
+            <h3 class="text-2xl font-extrabold text-obsidian-950 mb-2">Prezident maktabiga tayyorlov</h3>
+            <p class="text-sm text-neutral-600 mb-6">Cambridge Assessment formatidagi Tanqidiy fikrlash, Muammolarni yechish (Matematika) va Ingliz tili kompleksi.</p>
+            
+            <div class="space-y-3 border-t border-neutral-100 pt-4 text-sm">
+              <div class="flex justify-between">
+                <span class="text-neutral-500"><i class="fa-regular fa-clock mr-2 text-stanford-600"></i>Davomiyligi:</span>
+                <span class="font-bold text-obsidian-900">9 oy (To'liq kurs)</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-neutral-500"><i class="fa-regular fa-calendar mr-2 text-stanford-600"></i>Dars kunlari:</span>
+                <span class="font-bold text-obsidian-900">Haftada 5 kun</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-neutral-500"><i class="fa-solid fa-layer-group mr-2 text-stanford-600"></i>Daraja:</span>
+                <span class="font-bold text-obsidian-900">Boshlang'ich ➔ Imtihon darajasi</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-7 pt-4 border-t border-neutral-100 flex items-center justify-between">
+            <div>
+              <span class="text-xs text-neutral-500 block">Oylik to'lov (3 ta fan)</span>
+              <span class="text-lg font-extrabold text-obsidian-950">850,000 so'm</span>
+            </div>
+            <a href="#lead-form" onclick="selectCourseInForm('Prezident maktabiga tayyorlov')" class="bg-gradient-to-r from-stanford-600 to-stanford-500 hover:from-obsidian-950 hover:to-obsidian-900 text-white hover:text-stanford-400 text-sm font-bold px-5 py-2.5 rounded-xl shadow-sm transition transform hover:scale-105">
+              Batafsil / Yozilish
+            </a>
+          </div>
+        </div>
+
+        <!-- Course 4: Frontend & Backend IT -->
+        <div class="course-card reveal reveal-up hover-card-lift bg-white rounded-3xl p-7 border border-stanford-200 flex flex-col justify-between" data-category="it">
+          <div>
+            <div class="flex justify-between items-start mb-4">
+              <span class="bg-obsidian-950 text-stanford-400 text-xs font-extrabold px-3 py-1 rounded-lg">IT va Dasturlash</span>
+              <span class="text-xs font-semibold text-neutral-500">Amaliy Portfolio</span>
+            </div>
+            <h3 class="text-2xl font-extrabold text-obsidian-950 mb-2">Full-Stack Web Dasturlash</h3>
+            <p class="text-sm text-neutral-600 mb-6">HTML, CSS, JavaScript, React hamda Python/Backend asoslari. Kurs davomida 5 ta real loyiha yaratiladi.</p>
+            
+            <div class="space-y-3 border-t border-neutral-100 pt-4 text-sm">
+              <div class="flex justify-between">
+                <span class="text-neutral-500"><i class="fa-regular fa-clock mr-2 text-stanford-600"></i>Davomiyligi:</span>
+                <span class="font-bold text-obsidian-900">6–8 oy</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-neutral-500"><i class="fa-regular fa-calendar mr-2 text-stanford-600"></i>Dars kunlari:</span>
+                <span class="font-bold text-obsidian-900">Haftada 3 kun (120 daqiqa)</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-neutral-500"><i class="fa-solid fa-layer-group mr-2 text-stanford-600"></i>Daraja:</span>
+                <span class="font-bold text-obsidian-900">Noldan ➔ Junior Developer</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-7 pt-4 border-t border-neutral-100 flex items-center justify-between">
+            <div>
+              <span class="text-xs text-neutral-500 block">Oylik to'lov</span>
+              <span class="text-lg font-extrabold text-obsidian-950">900,000 so'm</span>
+            </div>
+            <a href="#lead-form" onclick="selectCourseInForm('IT va Dasturlash')" class="bg-gradient-to-r from-stanford-600 to-stanford-500 hover:from-obsidian-950 hover:to-obsidian-900 text-white hover:text-stanford-400 text-sm font-bold px-5 py-2.5 rounded-xl shadow-sm transition transform hover:scale-105">
+              Batafsil / Yozilish
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 5. O'QITUVCHILAR (SLIDER + FILTER + CERTIFICATE LIGHTBOX) ================= -->
+  <section id="teachers" class="py-20 lg:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6 reveal reveal-up">
+      <div>
+        <span class="text-stanford-800 font-extrabold text-xs uppercase tracking-widest bg-stanford-100 border border-stanford-300 px-3.5 py-1.5 rounded-full">Kuchli jamoa</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-obsidian-950 mt-4">Xalqaro sertifikatga ega mentorlar</h2>
+        <p class="text-neutral-600 mt-2 text-sm sm:text-base">Har bir ustozning sertifikat ustiga bosib, uning haqiqiy diplom va natijalarini ko'rishingiz mumkin.</p>
+      </div>
+
+      <!-- Teacher Filter & Slider Controls -->
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="flex bg-neutral-100 p-1 rounded-xl border border-neutral-200 mr-2 shadow-sm">
+          <button onclick="filterTeachers('all', this)" class="teacher-tab bg-obsidian-950 text-stanford-400 px-4 py-2 rounded-lg text-xs font-bold transition">Barchasi</button>
+          <button onclick="filterTeachers('english', this)" class="teacher-tab text-neutral-700 hover:text-obsidian-950 px-4 py-2 rounded-lg text-xs font-bold transition">Ingliz tili</button>
+          <button onclick="filterTeachers('exact', this)" class="teacher-tab text-neutral-700 hover:text-obsidian-950 px-4 py-2 rounded-lg text-xs font-bold transition">Aniq fanlar va IT</button>
+        </div>
+
+        <!-- Slider Arrows -->
+        <div class="flex gap-2">
+          <button onclick="slideTeachers(-1)" class="w-11 h-11 rounded-xl bg-white border border-neutral-200 hover:bg-obsidian-950 hover:text-stanford-400 flex items-center justify-center transition shadow-sm">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <button onclick="slideTeachers(1)" class="w-11 h-11 rounded-xl bg-white border border-neutral-200 hover:bg-obsidian-950 hover:text-stanford-400 flex items-center justify-center transition shadow-sm">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Horizontal Carousel -->
+    <div id="teachers-slider" class="flex gap-6 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth pb-6 reveal reveal-up">
+      
+      <!-- Teacher 1 -->
+      <div class="teacher-card hover-card-lift min-w-[300px] sm:min-w-[350px] snap-start bg-white rounded-3xl border border-neutral-200 overflow-hidden shadow-sm flex flex-col justify-between group" data-category="english">
+        <div>
+          <div class="relative h-72 bg-obsidian-900 overflow-hidden">
+            <img src="images/teacher-1.png" 
+                 onerror="this.src='https://placehold.co/400x450/18181b/fbbf24.png?text=Ustoz+1+(PNG)'" 
+                 alt="Sardorbek Alimov" 
+                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <span class="absolute top-4 left-4 bg-gradient-to-r from-stanford-600 to-stanford-400 text-black text-xs font-extrabold px-3 py-1.5 rounded-lg shadow">
+              IELTS 8.5 / CELTA
+            </span>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-extrabold text-obsidian-950">Sardorbek Alimov</h3>
+            <p class="text-xs font-bold text-stanford-600 uppercase tracking-wider mt-0.5">Head of IELTS Department</p>
+            <p class="text-sm text-neutral-600 mt-3">7 yillik tajriba. 800 dan ortiq o'quvchisi IELTS 7.0 va 8.0+ natijalarni qo'lga kiritgan.</p>
+          </div>
+        </div>
+
+        <!-- Certificate Thumbnail Trigger -->
+        <div class="px-6 pb-6 pt-3 border-t border-neutral-100 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <img src="images/cert-1.png" 
+                 onerror="this.src='https://placehold.co/80x80/fffbeb/b45309.png?text=CERT'" 
+                 alt="Sertifikat" 
+                 class="w-10 h-10 rounded-lg border border-stanford-300 object-cover" />
+            <span class="text-xs font-bold text-obsidian-900">IELTS 8.5 & CELTA</span>
+          </div>
+          <button onclick="openCertModal('Sardorbek Alimov — IELTS 8.5 va CELTA Sertifikati', 'images/cert-1.png', 'https://placehold.co/800x600/18181b/fbbf24.png?text=Sardorbek+Alimov+-+IELTS+8.5+Sertifikati+(PNG)')" 
+                  class="text-xs font-extrabold text-stanford-600 hover:text-stanford-800 flex items-center gap-1">
+            <i class="fa-solid fa-expand"></i> Ko'rish
+          </button>
+        </div>
+      </div>
+
+      <!-- Teacher 2 -->
+      <div class="teacher-card hover-card-lift min-w-[300px] sm:min-w-[350px] snap-start bg-white rounded-3xl border border-neutral-200 overflow-hidden shadow-sm flex flex-col justify-between group" data-category="english">
+        <div>
+          <div class="relative h-72 bg-obsidian-900 overflow-hidden">
+            <img src="images/teacher-2.png" 
+                 onerror="this.src='https://placehold.co/400x450/18181b/f59e0b.png?text=Ustoz+2+(PNG)'" 
+                 alt="Nilufar Karimova" 
+                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <span class="absolute top-4 left-4 bg-gradient-to-r from-stanford-600 to-stanford-400 text-black text-xs font-extrabold px-3 py-1.5 rounded-lg shadow">
+              IELTS 8.0 / TESOL
+            </span>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-extrabold text-obsidian-950">Nilufar Karimova</h3>
+            <p class="text-xs font-bold text-stanford-600 uppercase tracking-wider mt-0.5">General English & Speaking Expert</p>
+            <p class="text-sm text-neutral-600 mt-3">5 yillik tajriba. AQSHning TESOL xalqaro sertifikati sohibasi. Speaking Band 8.5.</p>
+          </div>
+        </div>
+
+        <div class="px-6 pb-6 pt-3 border-t border-neutral-100 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <img src="images/cert-2.png" 
+                 onerror="this.src='https://placehold.co/80x80/fffbeb/b45309.png?text=TESOL'" 
+                 alt="Sertifikat" 
+                 class="w-10 h-10 rounded-lg border border-stanford-300 object-cover" />
+            <span class="text-xs font-bold text-obsidian-900">TESOL International</span>
+          </div>
+          <button onclick="openCertModal('Nilufar Karimova — TESOL va IELTS 8.0 Sertifikati', 'images/cert-2.png', 'https://placehold.co/800x600/18181b/fbbf24.png?text=Nilufar+Karimova+-+TESOL+Sertifikati+(PNG)')" 
+                  class="text-xs font-extrabold text-stanford-600 hover:text-stanford-800 flex items-center gap-1">
+            <i class="fa-solid fa-expand"></i> Ko'rish
+          </button>
+        </div>
+      </div>
+
+      <!-- Teacher 3 -->
+      <div class="teacher-card hover-card-lift min-w-[300px] sm:min-w-[350px] snap-start bg-white rounded-3xl border border-neutral-200 overflow-hidden shadow-sm flex flex-col justify-between group" data-category="exact">
+        <div>
+          <div class="relative h-72 bg-obsidian-900 overflow-hidden">
+            <img src="images/teacher-3.png" 
+                 onerror="this.src='https://placehold.co/400x450/18181b/ea580c.png?text=Ustoz+3+(PNG)'" 
+                 alt="Javohir Tursunov" 
+                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <span class="absolute top-4 left-4 bg-obsidian-950 text-stanford-400 border border-stanford-400 text-xs font-extrabold px-3 py-1.5 rounded-lg shadow">
+              Xalqaro Olimpiada G'olibi
+            </span>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-extrabold text-obsidian-950">Javohir Tursunov</h3>
+            <p class="text-xs font-bold text-stanford-700 uppercase tracking-wider mt-0.5">Matematika va Tanqidiy Fikrlash</p>
+            <p class="text-sm text-neutral-600 mt-3">120 dan ortiq o'quvchisi Prezident va al-Xorazmiy maktablariga 1-urinishda qabul qilingan.</p>
+          </div>
+        </div>
+
+        <div class="px-6 pb-6 pt-3 border-t border-neutral-100 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <img src="images/cert-3.png" 
+                 onerror="this.src='https://placehold.co/80x80/fffbeb/b45309.png?text=DIP'" 
+                 alt="Sertifikat" 
+                 class="w-10 h-10 rounded-lg border border-stanford-300 object-cover" />
+            <span class="text-xs font-bold text-obsidian-900">Magistratura & SAT 790</span>
+          </div>
+          <button onclick="openCertModal('Javohir Tursunov — SAT Math 790 va Magistratura Diplomi', 'images/cert-3.png', 'https://placehold.co/800x600/18181b/fbbf24.png?text=Javohir+Tursunov+-+SAT+790+Diplom+(PNG)')" 
+                  class="text-xs font-extrabold text-stanford-600 hover:text-stanford-800 flex items-center gap-1">
+            <i class="fa-solid fa-expand"></i> Ko'rish
+          </button>
+        </div>
+      </div>
+
+      <!-- Teacher 4 -->
+      <div class="teacher-card hover-card-lift min-w-[300px] sm:min-w-[350px] snap-start bg-white rounded-3xl border border-neutral-200 overflow-hidden shadow-sm flex flex-col justify-between group" data-category="exact">
+        <div>
+          <div class="relative h-72 bg-obsidian-900 overflow-hidden">
+            <img src="images/teacher-4.png" 
+                 onerror="this.src='https://placehold.co/400x450/18181b/fcd34d.png?text=Ustoz+4+(PNG)'" 
+                 alt="Bekzod Raximov" 
+                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <span class="absolute top-4 left-4 bg-obsidian-950 text-stanford-400 border border-stanford-400 text-xs font-extrabold px-3 py-1.5 rounded-lg shadow">
+              Senior Software Engineer
+            </span>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-extrabold text-obsidian-950">Bekzod Raximov</h3>
+            <p class="text-xs font-bold text-stanford-700 uppercase tracking-wider mt-0.5">Full-Stack Python & JS Mentor</p>
+            <p class="text-sm text-neutral-600 mt-3">6 yillik xalqaro IT kompaniyalardagi tajriba. Yuzlab shogirdlari hozirda IT-Park rezidentlarida ishlamoqda.</p>
+          </div>
+        </div>
+
+        <div class="px-6 pb-6 pt-3 border-t border-neutral-100 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <img src="images/cert-4.png" 
+                 onerror="this.src='https://placehold.co/80x80/fffbeb/b45309.png?text=AWS'" 
+                 alt="Sertifikat" 
+                 class="w-10 h-10 rounded-lg border border-stanford-300 object-cover" />
+            <span class="text-xs font-bold text-obsidian-900">AWS & Meta Certified</span>
+          </div>
+          <button onclick="openCertModal('Bekzod Raximov — AWS & Meta Software Engineer Sertifikati', 'images/cert-4.png', 'https://placehold.co/800x600/18181b/fbbf24.png?text=Bekzod+Raximov+-+IT+Certificate+(PNG)')" 
+                  class="text-xs font-extrabold text-stanford-600 hover:text-stanford-800 flex items-center gap-1">
+            <i class="fa-solid fa-expand"></i> Ko'rish
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= 6. MUVAFFAQIYATLI O'QUVCHILAR (OLDIN VA KEYIN + REELS VIDEO) ================= -->
+  <section id="results" class="py-20 bg-obsidian-950 text-white border-y border-stanford-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal reveal-up">
+        <span class="text-stanford-400 font-extrabold text-xs uppercase tracking-widest bg-stanford-500/15 border border-stanford-500/40 px-3.5 py-1.5 rounded-full">Real Fikrlar va Keyslar</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold mt-4">O'quvchilarimizning "Oldin va Keyin" natijalari</h2>
+        <p class="text-neutral-400 mt-3">Quruq gaplar emas — aniq raqamlar, sertifikatlar va o'quvchilarning qisqa video fikrlari.</p>
+      </div>
+
+      <!-- Before & After Case Cards -->
+      <div class="grid md:grid-cols-3 gap-6 mb-14">
+        
+        <!-- Case 1 -->
+        <div class="reveal reveal-up hover-card-lift bg-obsidian-900 border border-neutral-800 hover:border-stanford-500 rounded-3xl p-6 flex flex-col justify-between" style="transition-delay: 50ms;">
+          <div>
+            <div class="flex items-center gap-4 mb-5">
+              <img src="images/student-1.png" 
+                   onerror="this.src='https://placehold.co/100x100/ea580c/ffffff.png?text=Akmal'" 
+                   alt="Akmal" 
+                   class="w-16 h-16 rounded-2xl object-cover border-2 border-stanford-500" />
+              <div>
+                <h4 class="text-lg font-bold text-white">Akmal Abdullayev</h4>
+                <span class="text-xs text-neutral-400">O'qish muddati: 4 oy</span>
+              </div>
+            </div>
+
+            <!-- Oldin va Keyin Box -->
+            <div class="bg-obsidian-950 rounded-2xl p-4 space-y-2 border border-neutral-800">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-neutral-400">Kursga kelganda:</span>
+                <span class="font-bold text-stanford-600">Elementary (4.0)</span>
+              </div>
+              <div class="border-t border-neutral-800 my-1"></div>
+              <div class="flex items-center justify-between text-sm">
+                <span class="text-neutral-300 font-medium">Yakuniy natija:</span>
+                <span class="font-extrabold text-black bg-gradient-to-r from-stanford-400 to-yellow-300 px-2.5 py-0.5 rounded-md">IELTS Band 7.5</span>
+              </div>
+            </div>
+
+            <p class="text-sm text-neutral-300 mt-4 italic">
+              "Har yakshanba topshirgan bepul Mock imtihonlarim va kuratorimning Writing tahlillari sabab 4 oyda 7.5 oldim!"
+            </p>
+          </div>
+        </div>
+
+        <!-- Case 2 -->
+        <div class="reveal reveal-up hover-card-lift bg-obsidian-900 border border-neutral-800 hover:border-stanford-500 rounded-3xl p-6 flex flex-col justify-between" style="transition-delay: 150ms;">
+          <div>
+            <div class="flex items-center gap-4 mb-5">
+              <img src="images/student-2.png" 
+                   onerror="this.src='https://placehold.co/100x100/f59e0b/000000.png?text=Madina'" 
+                   alt="Madina" 
+                   class="w-16 h-16 rounded-2xl object-cover border-2 border-stanford-400" />
+              <div>
+                <h4 class="text-lg font-bold text-white">Madina Rustamova</h4>
+                <span class="text-xs text-neutral-400">O'qish muddati: 1 yil</span>
+              </div>
+            </div>
+
+            <div class="bg-obsidian-950 rounded-2xl p-4 space-y-2 border border-neutral-800">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-neutral-400">Kursga kelganda:</span>
+                <span class="font-bold text-stanford-600">Beginner (Noldan)</span>
+              </div>
+              <div class="border-t border-neutral-800 my-1"></div>
+              <div class="flex items-center justify-between text-sm">
+                <span class="text-neutral-300 font-medium">Yakuniy natija:</span>
+                <span class="font-extrabold text-black bg-gradient-to-r from-stanford-400 to-yellow-300 px-2.5 py-0.5 rounded-md">WIUT 100% Grant</span>
+              </div>
+            </div>
+
+            <p class="text-sm text-neutral-300 mt-4 italic">
+              "Ingliz tili va matematikadan kompleks tayyorlanib, Vestminster universitetining to'liq byudjet o'rnini yutib oldim."
+            </p>
+          </div>
+        </div>
+
+        <!-- Case 3 -->
+        <div class="reveal reveal-up hover-card-lift bg-obsidian-900 border border-neutral-800 hover:border-stanford-500 rounded-3xl p-6 flex flex-col justify-between" style="transition-delay: 250ms;">
+          <div>
+            <div class="flex items-center gap-4 mb-5">
+              <img src="images/student-3.png" 
+                   onerror="this.src='https://placehold.co/100x100/d97706/ffffff.png?text=Jasur'" 
+                   alt="Jasur" 
+                   class="w-16 h-16 rounded-2xl object-cover border-2 border-stanford-600" />
+              <div>
+                <h4 class="text-lg font-bold text-white">Jasurbek Yo'ldoshev</h4>
+                <span class="text-xs text-neutral-400">O'qish muddati: 6 oy</span>
+              </div>
+            </div>
+
+            <div class="bg-obsidian-950 rounded-2xl p-4 space-y-2 border border-neutral-800">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-neutral-400">Kursga kelganda:</span>
+                <span class="font-bold text-stanford-600">4-sinf o'quvchisi</span>
+              </div>
+              <div class="border-t border-neutral-800 my-1"></div>
+              <div class="flex items-center justify-between text-sm">
+                <span class="text-neutral-300 font-medium">Yakuniy natija:</span>
+                <span class="font-extrabold text-black bg-gradient-to-r from-stanford-400 to-yellow-300 px-2.5 py-0.5 rounded-md">Prezident Maktabi</span>
+              </div>
+            </div>
+
+            <p class="text-sm text-neutral-300 mt-4 italic">
+              "Tanqidiy fikrlash va ingliz tilidan o'tkazilgan haftalik sinovlar tufayli 2-bosqich imtihonidan yuqori ball bilan o'tdim."
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Short Reels Video Testimonials -->
+      <div class="reveal reveal-up">
+        <h3 class="text-xl font-bold mb-6 flex items-center gap-2">
+          <i class="fa-solid fa-film text-stanford-400"></i> O'quvchilarning qisqa video fikrlari (Reels)
+        </h3>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          
+          <!-- Reel 1 -->
+          <div onclick="alert('Bu yerda o'quvchining 15-30 soniyalik MP4 yoki YouTube Shorts/Instagram Reels videosi ochiladi.')" 
+               class="group relative h-72 rounded-2xl overflow-hidden cursor-pointer border border-neutral-800 hover:border-stanford-400 transition">
+            <img src="images/reel-1.png" 
+                 onerror="this.src='https://placehold.co/300x500/18181b/fbbf24.png?text=Reels+Video+1'" 
+                 alt="Video fikr 1" 
+                 class="w-full h-full object-cover group-hover:scale-110 transition duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent flex flex-col justify-end p-4">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-r from-stanford-600 to-stanford-400 text-black flex items-center justify-center mb-auto mt-auto mx-auto shadow-lg group-hover:scale-125 transition duration-300">
+                <i class="fa-solid fa-play ml-0.5"></i>
+              </div>
+              <p class="text-xs font-bold text-white">IELTS 8.0 olganim siri</p>
+              <p class="text-[11px] text-stanford-300">0:24 soniya</p>
+            </div>
+          </div>
+
+          <!-- Reel 2 -->
+          <div onclick="alert('Bu yerda o'quvchining 15-30 soniyalik MP4 yoki YouTube Shorts/Instagram Reels videosi ochiladi.')" 
+               class="group relative h-72 rounded-2xl overflow-hidden cursor-pointer border border-neutral-800 hover:border-stanford-400 transition">
+            <img src="images/reel-2.png" 
+                 onerror="this.src='https://placehold.co/300x500/18181b/f59e0b.png?text=Reels+Video+2'" 
+                 alt="Video fikr 2" 
+                 class="w-full h-full object-cover group-hover:scale-110 transition duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent flex flex-col justify-end p-4">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-r from-stanford-600 to-stanford-400 text-black flex items-center justify-center mb-auto mt-auto mx-auto shadow-lg group-hover:scale-125 transition duration-300">
+                <i class="fa-solid fa-play ml-0.5"></i>
+              </div>
+              <p class="text-xs font-bold text-white">Ota-onalar fikri</p>
+              <p class="text-[11px] text-stanford-300">0:29 soniya</p>
+            </div>
+          </div>
+
+          <!-- Reel 3 -->
+          <div onclick="alert('Bu yerda o'quvchining 15-30 soniyalik MP4 yoki YouTube Shorts/Instagram Reels videosi ochiladi.')" 
+               class="group relative h-72 rounded-2xl overflow-hidden cursor-pointer border border-neutral-800 hover:border-stanford-400 transition">
+            <img src="images/reel-3.png" 
+                 onerror="this.src='https://placehold.co/300x500/18181b/ea580c.png?text=Reels+Video+3'" 
+                 alt="Video fikr 3" 
+                 class="w-full h-full object-cover group-hover:scale-110 transition duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent flex flex-col justify-end p-4">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-r from-stanford-600 to-stanford-400 text-black flex items-center justify-center mb-auto mt-auto mx-auto shadow-lg group-hover:scale-125 transition duration-300">
+                <i class="fa-solid fa-play ml-0.5"></i>
+              </div>
+              <p class="text-xs font-bold text-white">Stanford atmosfera</p>
+              <p class="text-[11px] text-stanford-300">0:18 soniya</p>
+            </div>
+          </div>
+
+          <!-- Reel 4 -->
+          <div onclick="alert('Bu yerda o'quvchining 15-30 soniyalik MP4 yoki YouTube Shorts/Instagram Reels videosi ochiladi.')" 
+               class="group relative h-72 rounded-2xl overflow-hidden cursor-pointer border border-neutral-800 hover:border-stanford-400 transition">
+            <img src="images/reel-4.png" 
+                 onerror="this.src='https://placehold.co/300x500/18181b/fcd34d.png?text=Reels+Video+4'" 
+                 alt="Video fikr 4" 
+                 class="w-full h-full object-cover group-hover:scale-110 transition duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent flex flex-col justify-end p-4">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-r from-stanford-600 to-stanford-400 text-black flex items-center justify-center mb-auto mt-auto mx-auto shadow-lg group-hover:scale-125 transition duration-300">
+                <i class="fa-solid fa-play ml-0.5"></i>
+              </div>
+              <p class="text-xs font-bold text-white">IT kursidan ilk daromad</p>
+              <p class="text-[11px] text-stanford-300">0:27 soniya</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= 7. ARIZA QOLDIRISH FORMASI (LEAD CAPTURE) ================= -->
+  <section id="lead-form" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal reveal-scale">
+    <div class="bg-gradient-to-r from-obsidian-950 via-obsidian-900 to-stanford-900 rounded-3xl p-8 sm:p-12 lg:p-16 text-white shadow-2xl border-2 border-stanford-500/40 grid lg:grid-cols-12 gap-10 items-center relative overflow-hidden">
+      
+      <div class="lg:col-span-7 space-y-4 relative z-10">
+        <span class="bg-stanford-500/20 border border-stanford-400/40 text-stanford-300 text-xs font-extrabold px-3.5 py-1.5 rounded-full uppercase tracking-wider">Bepul maslahat va sinov darsi</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight">
+          Qaysi kurs sizga mos kelishini <span class="text-stanford-400">bilmayapsizmi?</span>
+        </h2>
+        <p class="text-neutral-300 text-base sm:text-lg max-w-xl">
+          Ma'lumotlaringizni qoldiring. Mutaxassislarimiz 15 daqiqa ichida siz bilan bog'lanib, darajangizni aniqlashga va 1-bepul sinov darsiga yozilishga yordam berishadi.
+        </p>
+        <ul class="space-y-2 pt-2 text-sm text-neutral-200">
+          <li><i class="fa-solid fa-check text-stanford-400 mr-2"></i> Bepul daraja aniqlash testi (Placement Test)</li>
+          <li><i class="fa-solid fa-check text-stanford-400 mr-2"></i> O'zingizga qulay kun va vaqtni tanlash</li>
+        </ul>
+      </div>
+
+      <!-- Lead Form Card -->
+      <div class="lg:col-span-5 bg-white text-obsidian-950 p-7 sm:p-8 rounded-2xl shadow-xl border-2 border-stanford-400 relative z-10">
+        <form id="consultation-form" onsubmit="submitLeadForm(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-extrabold uppercase text-neutral-600 mb-1.5">Ismingiz</label>
+            <input type="text" id="lead-name" required placeholder="Masalan: Sardor" 
+                   class="w-full px-4 py-3.5 rounded-xl border border-neutral-200 focus:border-stanford-600 focus:ring-2 focus:ring-stanford-500/20 outline-none text-sm font-medium transition" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold uppercase text-neutral-600 mb-1.5">Telefon raqamingiz</label>
+            <input type="tel" id="lead-phone" required value="+998 " placeholder="+998 90 123 45 67" 
+                   class="w-full px-4 py-3.5 rounded-xl border border-neutral-200 focus:border-stanford-600 focus:ring-2 focus:ring-stanford-500/20 outline-none text-sm font-medium transition" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold uppercase text-neutral-600 mb-1.5">Qiziqtirgan yo'nalish</label>
+            <select id="lead-course" class="w-full px-4 py-3.5 rounded-xl border border-neutral-200 focus:border-stanford-600 focus:ring-2 focus:ring-stanford-500/20 outline-none text-sm font-medium bg-white transition">
+              <option value="General English">General English</option>
+              <option value="IELTS Intensive">IELTS Rocket (7.0+)</option>
+              <option value="Prezident maktabiga tayyorlov">Prezident maktabiga tayyorlov</option>
+              <option value="IT va Dasturlash">IT va Dasturlash</option>
+              <option value="Aniq emas / Maslahat kerak">Maslahat kerak (Aniq emas)</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-shimmer w-full bg-gradient-to-r from-stanford-600 via-stanford-500 to-stanford-400 hover:from-stanford-500 hover:to-yellow-400 text-black font-extrabold py-4 rounded-xl shadow-lg shadow-stanford-500/30 transition transform hover:-translate-y-0.5 mt-2">
+            Bepul konsultatsiya olish
+          </button>
+
+          <p id="form-success" class="hidden text-center text-xs font-extrabold text-stanford-800 bg-stanford-100 border border-stanford-300 p-3 rounded-lg">
+            Arizangiz qabul qilindi! Menejerimiz tez orada bog'lanadi.
+          </p>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= 8. FAQ (ANIMATED ACCORDION) ================= -->
+  <section id="faq" class="py-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal reveal-up">
+    <div class="text-center mb-12">
+      <span class="text-stanford-800 font-extrabold text-xs uppercase tracking-widest bg-stanford-100 border border-stanford-300 px-3.5 py-1.5 rounded-full">Savol-javob</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-obsidian-950 mt-4">Ko'p beriladigan savollar (FAQ)</h2>
+    </div>
+
+    <div class="space-y-4">
+      
+      <!-- FAQ Item 1 -->
+      <div class="bg-white border border-neutral-200 hover:border-stanford-400 rounded-2xl overflow-hidden shadow-sm transition">
+        <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between font-bold text-obsidian-950 hover:text-stanford-600 transition">
+          <span>Darslar haftada necha kun va qaysi vaqtlarda bo'lib o'tadi?</span>
+          <i class="fa-solid fa-plus text-stanford-600 transition-transform duration-300"></i>
+        </button>
+        <div class="faq-content px-6 text-sm text-neutral-600 leading-relaxed">
+          <div class="pb-5 pt-3 border-t border-neutral-100">
+            Asosiy darslar haftada 3 kun (Toq kunlari: Du-Chor-Ju yoki Juft kunlari: Se-Pay-Shan) 90–120 daqiqadan o'tkaziladi. Ertalabki (08:30 dan), tushlikdan keyingi (14:00 dan) va kechki (18:30) guruhlarimiz mavjud. Shuningdek, har yakshanba bepul Mock imtihonlar va Speaking klublar tashkil etiladi.
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Item 2 -->
+      <div class="bg-white border border-neutral-200 hover:border-stanford-400 rounded-2xl overflow-hidden shadow-sm transition">
+        <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between font-bold text-obsidian-950 hover:text-stanford-600 transition">
+          <span>O'qishni boshlashdan oldin darajani qanday tekshirasizlar?</span>
+          <i class="fa-solid fa-plus text-stanford-600 transition-transform duration-300"></i>
+        </button>
+        <div class="faq-content px-6 text-sm text-neutral-600 leading-relaxed">
+          <div class="pb-5 pt-3 border-t border-neutral-100">
+            Markazimizga tashrif buyurganingizda yoki onlayn tarzda 2 bosqichli bepul Placement Test (yozma test hamda mutaxassis bilan 10 daqiqalik og'zaki suhbat) o'tkaziladi. Shu asosda sizni aynan o'z darajangizga mos guruhga joylashtiramiz.
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Item 3 -->
+      <div class="bg-white border border-neutral-200 hover:border-stanford-400 rounded-2xl overflow-hidden shadow-sm transition">
+        <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between font-bold text-obsidian-950 hover:text-stanford-600 transition">
+          <span>To'lovni bo'lib to'lash imkoni yoki chegirmalar bormi?</span>
+          <i class="fa-solid fa-plus text-stanford-600 transition-transform duration-300"></i>
+        </button>
+        <div class="faq-content px-6 text-sm text-neutral-600 leading-relaxed">
+          <div class="pb-5 pt-3 border-t border-neutral-100">
+            Ha, to'lovlar oyma-oy amalga oshiriladi. Bitta oiladan 2 yoki undan ortiq farzand o'qisa hamda bir vaqtning o'zida 2 ta kursga qatnashuvchilar uchun 15% maxsus chegirma taqdim etiladi.
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Item 4 -->
+      <div class="bg-white border border-neutral-200 hover:border-stanford-400 rounded-2xl overflow-hidden shadow-sm transition">
+        <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between font-bold text-obsidian-950 hover:text-stanford-600 transition">
+          <span>Kurs tugagach rasmiy sertifikat beriladimi?</span>
+          <i class="fa-solid fa-plus text-stanford-600 transition-transform duration-300"></i>
+        </button>
+        <div class="faq-content px-6 text-sm text-neutral-600 leading-relaxed">
+          <div class="pb-5 pt-3 border-t border-neutral-100">
+            Albatta! Har bir bosqichni muvaffaqiyatli yakunlagan o'quvchilarga QR-kod orqali tasdiqlanadigan Stanford rasmiy sertifikati topshiriladi. IELTS kursida 7.5+ olgan o'quvchilarimizga esa imtihon puli (Cashback) qaytarib beriladi.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= 9. KONTAKTLAR VA JOYLASHUV ================= -->
+  <section id="contact" class="py-20 bg-stanford-50/50 border-t border-stanford-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+      
+      <!-- Contact Info -->
+      <div class="lg:col-span-5 space-y-6 reveal reveal-left">
+        <span class="text-stanford-800 font-extrabold text-xs uppercase tracking-widest bg-stanford-200/70 px-3.5 py-1.5 rounded-full">Bizning manzil</span>
+        <h2 class="text-3xl font-extrabold text-obsidian-950">Markazimizga tashrif buyuring</h2>
+        
+        <div class="space-y-4 text-sm">
+          <div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-stanford-200 hover:border-stanford-500 transition shadow-sm">
+            <i class="fa-solid fa-location-dot text-stanford-600 text-xl mt-1"></i>
+            <div>
+              <p class="font-bold text-obsidian-950">Asosiy filial manzili:</p>
+              <p class="text-neutral-600 mt-0.5">Toshkent sh., Chilonzor tumani, Islom Karimov ko'chasi, 49-uy.</p>
+              <p class="text-xs font-extrabold text-stanford-700 mt-1">Mo'ljal: "Xalqlar do'stligi" metrosi yonida (2 daqiqalik yo'l)</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-stanford-200 hover:border-stanford-500 transition shadow-sm">
+            <i class="fa-regular fa-clock text-stanford-600 text-xl mt-1"></i>
+            <div>
+              <p class="font-bold text-obsidian-950">Ish vaqti:</p>
+              <p class="text-neutral-600 mt-0.5">Dushanba – Shanba: 08:00 – 20:00</p>
+              <p class="text-xs text-neutral-500 mt-0.5">Yakshanba: 09:00 – 16:00 (Mock imtihonlar kuni)</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-stanford-200 hover:border-stanford-500 transition shadow-sm">
+            <i class="fa-solid fa-phone-volume text-stanford-600 text-xl mt-1"></i>
+            <div>
+              <p class="font-bold text-obsidian-950">Aloqa va Ijtimoiy tarmoqlar:</p>
+              <p class="text-neutral-600 mt-0.5">+998 (71) 200-00-00 | +998 (90) 123-45-67</p>
+              <div class="flex gap-3 mt-3">
+                <a href="https://t.me/" target="_blank" class="w-9 h-9 rounded-lg bg-obsidian-950 text-stanford-400 flex items-center justify-center hover:scale-110 transition"><i class="fa-brands fa-telegram"></i></a>
+                <a href="https://instagram.com/" target="_blank" class="w-9 h-9 rounded-lg bg-stanford-600 text-white flex items-center justify-center hover:scale-110 transition"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://youtube.com/" target="_blank" class="w-9 h-9 rounded-lg bg-stanford-500 text-black flex items-center justify-center hover:scale-110 transition"><i class="fa-brands fa-youtube"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Map Widget -->
+      <div class="lg:col-span-7 h-[400px] rounded-3xl overflow-hidden shadow-lg border-2 border-stanford-400 reveal reveal-right">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2997.086431954616!2d69.23892!3d41.30694!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38ae8b0cc379e9c3%3A0xa5a9323b4aa5cb98!2sTashkent!5e0!3m2!1sen!2suz!4v1700000000000" 
+          width="100%" 
+          height="100%" 
+          style="border:0;" 
+          allowfullscreen="" 
+          loading="lazy">
+        </iframe>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= 10. FOOTER ================= -->
+  <footer class="bg-obsidian-950 text-neutral-400 py-10 border-t border-stanford-500/20 text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="text-stanford-400 font-extrabold text-lg">STANFORD EDUCATION</span>
+        <span>© 2026. Barcha huquqlar himoyalangan.</span>
+      </div>
+      <div class="flex gap-6">
+        <a href="#courses" class="hover:text-stanford-400 transition">Kurslar</a>
+        <a href="#teachers" class="hover:text-stanford-400 transition">Ustozlar</a>
+        <a href="#lead-form" class="hover:text-stanford-400 transition">Ro'yxatdan o'tish</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= STICKY FLOATING WIDGET (TELEGRAM & CALL) ================= -->
+  <div class="fixed bottom-6 right-6 z-50 flex flex-col gap-3">
+    <a href="https://t.me/stanford_edu" target="_blank" title="Telegram orqali yozish"
+       class="w-14 h-14 rounded-full bg-obsidian-950 border-2 border-stanford-400 text-stanford-400 hover:bg-stanford-400 hover:text-black flex items-center justify-center text-2xl shadow-xl hover:scale-110 transition">
+      <i class="fa-brands fa-telegram"></i>
+    </a>
+    <a href="tel:+998712000000" title="Qo'ng'iroq qilish"
+       class="w-14 h-14 rounded-full bg-gradient-to-r from-stanford-600 to-stanford-400 text-black flex items-center justify-center text-xl shadow-xl animate-pulse-ring transition">
+      <i class="fa-solid fa-phone"></i>
+    </a>
+  </div>
+
+  <!-- ================= MODAL 1: CERTIFICATE LIGHTBOX ================= -->
+  <div id="cert-modal" onclick="if(event.target === this) closeCertModal()" class="modal-backdrop fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-box bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border-2 border-stanford-400">
+      <div class="px-6 py-4 bg-obsidian-950 text-white flex items-center justify-between">
+        <h4 id="cert-modal-title" class="font-bold text-stanford-400 text-sm sm:text-base">Sertifikat</h4>
+        <button onclick="closeCertModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-stanford-500 hover:text-black flex items-center justify-center text-white transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="p-6 bg-neutral-100 flex justify-center">
+        <img id="cert-modal-img" src="" alt="Sertifikat to'liq ko'rinishi" class="max-h-[70vh] rounded-xl shadow object-contain" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 2: PLACEMENT TEST QUICK MODAL ================= -->
+  <div id="placement-modal" onclick="if(event.target === this) closePlacementModal()" class="modal-backdrop fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-box bg-white rounded-3xl max-w-lg w-full p-7 shadow-2xl border-2 border-stanford-400 relative">
+      <button onclick="closePlacementModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-neutral-100 hover:bg-stanford-400 hover:text-black flex items-center justify-center text-obsidian-900 transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <span class="bg-stanford-100 text-stanford-800 border border-stanford-300 text-xs font-extrabold px-3 py-1 rounded-full">Tezkor Sinov</span>
+      <h3 class="text-2xl font-extrabold text-obsidian-950 mt-3">Darajangizni bepul aniqlang</h3>
+      <p class="text-sm text-neutral-600 mt-2">
+        Raqamingizni qoldiring — sizga Telegram orqali 10 ta savoldan iborat onlayn test havolasini yuboramiz yoki markazimizda bepul Mock suhbat belgilaymiz.
+      </p>
+      <div class="mt-5 space-y-3">
+        <input type="text" placeholder="Ismingiz" class="w-full px-4 py-3 rounded-xl border border-neutral-200 text-sm outline-none focus:border-stanford-600" />
+        <input type="tel" value="+998 " class="w-full px-4 py-3 rounded-xl border border-neutral-200 text-sm outline-none focus:border-stanford-600" />
+        <button onclick="closePlacementModal(); document.getElementById('lead-form').scrollIntoView({behavior: 'smooth'});" class="btn-shimmer w-full bg-gradient-to-r from-stanford-600 via-stanford-500 to-stanford-400 text-black font-extrabold py-3.5 rounded-xl transition">
+          Testni boshlash
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= JAVASCRIPT LOGIC & ANIMATIONS ================= -->
+  <script>
+    // 1. Scroll Progress Bar
+    window.addEventListener('scroll', () => {
+      const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+      const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const progress = (scrollTop / scrollHeight) * 100;
+      document.getElementById('scroll-progress').style.width = progress + '%';
+    });
+
+    // 2. Scroll Reveal Observer
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // 3. Animated Number Counters (Trust Bar)
+    let countersStarted = false;
+    const trustBar = document.getElementById('trust-bar');
+    const counterObserver = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting && !countersStarted) {
+        countersStarted = true;
+        document.querySelectorAll('.counter').forEach(counter => {
+          const target = +counter.getAttribute('data-target');
+          const duration = 1800;
+          const startTime = performance.now();
+
+          function updateCounter(currentTime) {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const easeProgress = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+            const currentVal = Math.floor(easeProgress * target);
+            counter.innerText = currentVal.toLocaleString('en-US');
+
+            if (progress < 1) {
+              requestAnimationFrame(updateCounter);
+            } else {
+              counter.innerText = target.toLocaleString('en-US');
+            }
+          }
+          requestAnimationFrame(updateCounter);
+        });
+      }
+    }, { threshold: 0.3 });
+
+    if (trustBar) counterObserver.observe(trustBar);
+
+    // 4. Mobile Menu Toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // 5. Kurslar Filter Tabs (with Fade-In Animation)
+    function filterCourses(category, btnElement) {
+      const cards = document.querySelectorAll('.course-card');
+      const buttons = document.querySelectorAll('.course-tab');
+
+      buttons.forEach(btn => {
+        btn.className = 'course-tab bg-white hover:bg-stanford-100 text-obsidian-900 border border-stanford-200 px-5 py-2.5 rounded-xl text-sm font-semibold transition';
+      });
+      btnElement.className = 'course-tab active bg-obsidian-950 text-stanford-400 px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm transition';
+
+      cards.forEach(card => {
+        card.classList.remove('animate-filter-item');
+        if (category === 'all' || card.dataset.category === category) {
+          card.classList.remove('hidden');
+          void card.offsetWidth;
+          card.classList.add('animate-filter-item');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // 6. O'qituvchilar Filter va Slider (with Fade-In Animation)
+    function filterTeachers(category, btnElement) {
+      const cards = document.querySelectorAll('.teacher-card');
+      const buttons = document.querySelectorAll('.teacher-tab');
+
+      buttons.forEach(btn => {
+        btn.className = 'teacher-tab text-neutral-700 hover:text-obsidian-950 px-4 py-2 rounded-lg text-xs font-bold transition';
+      });
+      btnElement.className = 'teacher-tab bg-obsidian-950 text-stanford-400 px-4 py-2 rounded-lg text-xs font-bold transition';
+
+      cards.forEach(card => {
+        card.classList.remove('animate-filter-item');
+        if (category === 'all' || card.dataset.category === category) {
+          card.classList.remove('hidden');
+          void card.offsetWidth;
+          card.classList.add('animate-filter-item');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    function slideTeachers(direction) {
+      const slider = document.getElementById('teachers-slider');
+      const scrollAmount = 370;
+      slider.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+    }
+
+    // 7. Certificate Lightbox Modal
+    function openCertModal(title, imgSrc, fallbackSrc) {
+      const modal = document.getElementById('cert-modal');
+      const modalTitle = document.getElementById('cert-modal-title');
+      const modalImg = document.getElementById('cert-modal-img');
+
+      modalTitle.textContent = title;
+      modalImg.onerror = function() { this.src = fallbackSrc; };
+      modalImg.src = imgSrc;
+      modal.classList.add('open');
+    }
+
+    function closeCertModal() {
+      document.getElementById('cert-modal').classList.remove('open');
+    }
+
+    // 8. Placement Test Modal
+    function openPlacementModal() {
+      document.getElementById('placement-modal').classList.add('open');
+    }
+    function closePlacementModal() {
+      document.getElementById('placement-modal').classList.remove('open');
+    }
+
+    // 9. Kurs kartochkasidan formani avtomatik tanlash
+    function selectCourseInForm(courseName) {
+      const select = document.getElementById('lead-course');
+      select.value = courseName;
+    }
+
+    // 10. Smooth FAQ Accordion
+    function toggleFaq(button) {
+      const content = button.nextElementSibling;
+      const icon = button.querySelector('i');
+      const isOpen = content.classList.contains('open');
+
+      document.querySelectorAll('.faq-content').forEach(el => el.classList.remove('open'));
+      document.querySelectorAll('#faq button i').forEach(ic => {
+        ic.classList.remove('fa-minus', 'rotate-180');
+        ic.classList.add('fa-plus');
+      });
+
+      if (!isOpen) {
+        content.classList.add('open');
+        icon.classList.remove('fa-plus');
+        icon.classList.add('fa-minus', 'rotate-180');
+      }
+    }
+
+    // 11. Lead Capture Form
+    async function submitLeadForm(event) {
+      event.preventDefault();
+      document.getElementById('form-success').classList.remove('hidden');
+      event.target.reset();
+      document.getElementById('lead-phone').value = '+998 ';
+    }
+  </script>
+</body>
+</html>
